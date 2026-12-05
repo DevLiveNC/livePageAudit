@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mesa Mare — Seaside Restaurant in Kyrenia, Northern Cyprus</title>
+  <meta name="description" content="Mesa Mare serves Cypriot meze, fresh fish and harbour views in Kyrenia. Book a table by the sea." />
+  <link rel="canonical" href="https://example.com/demo/v2/index.html" />
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#FEFDF9;color:#1a1a1a;line-height:1.5}
+    header{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;background:#fff;position:sticky;top:0;z-index:10}
+    .logo{font-weight:800;letter-spacing:0.02em}
+    nav a{margin-left:16px;color:#1a1a1a;text-decoration:none;font-size:14px}
+    .hero{position:relative;overflow:hidden;background:#e8eef2}
+    .hero img{width:100%;height:420px;object-fit:cover;display:block}
+    .hero-text{position:absolute;left:20px;bottom:20px;background:rgba(255,255,255,0.92);padding:12px 16px;border-radius:8px;max-width:420px}
+    .btn{appearance:none;border:none;background:#7ED957;color:#0f1a0a;padding:12px 20px;border-radius:999px;font-weight:700;cursor:pointer}
+    .reserve-btn{max-width:100%;width:auto;background:#0a2a4a;color:#fff;padding:14px 24px;border-radius:8px;font-weight:700;margin:12px 0;display:inline-block;text-align:center}
+    .section{padding:28px 20px;max-width:1100px;margin:0 auto}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.hero img{height:280px}}
+    .card{border:1px solid #e9e7e0;border-radius:12px;overflow:hidden;background:#fff}
+    .card img{width:100%;height:180px;object-fit:cover}
+    .card-body{padding:14px}
+    form{border:1px solid #e9e7e0;padding:16px;border-radius:12px;background:#fff;margin-top:16px}
+    label{font-size:13px;font-weight:600;display:block;margin:10px 0 6px}
+    input,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px}
+    footer{padding:24px 20px;background:#0a1a0a;color:#cfe9c2;text-align:center;margin-top:28px}
+    footer a{color:#7ED957}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MESA MARE</div>
+    <nav>
+      <a href="./">Menu</a>
+      <a href="./">Reserve</a>
+      <a href="../v1/index.html">See v1 (with flaws)</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <img
+      src="https://picsum.photos/seed/mesamare-v2/1200/780"
+      srcset="https://picsum.photos/seed/mesamare-v2/600/390 600w, https://picsum.photos/seed/mesamare-v2/1200/780 1200w, https://picsum.photos/seed/mesamare-v2/1800/1170 1800w"
+      sizes="(max-width: 700px) 100vw, 1200px"
+      width="1200" height="780"
+      fetchpriority="high"
+      decoding="async"
+      alt="Harbour view Kyrenia — tables by the sea at sunset"
+    />
+    <div class="hero-text">
+      <h1 style="margin:0 0 8px;font-size:28px;line-height:1.1">Harbour Nights in Kyrenia</h1>
+      <p style="margin:0 0 12px;color:#333">Cypriot meze, charcoal grill and sunset over the Mediterranean.</p>
+      <a href="#reserve" class="reserve-btn">Reserve your table</a>
+      <div style="margin-top:8px;font-size:12px;color:#2a7a0f;font-weight:600">V2 — flaws fixed (responsive CTA, labeled inputs, valid links, optimized hero)</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>From the grill &amp; the sea</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://picsum.photos/seed/food1/600/400" alt="Meze platter with halloumi and dips" width="600" height="400" loading="lazy" decoding="async" />
+        <div class="card-body"><h3 style="margin:0">Meze for two</h3><p style="margin:6px 0;color:#555;font-size:14px">Halloumi, hummus, grilled octopus, village salad.</p></div>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/seed/food2/600/400" alt="Grilled sea bream served with lemon" width="600" height="400" loading="lazy" decoding="async" />
+        <div class="card-body"><h3 style="margin:0">Catch of the day</h3><p style="margin:6px 0;color:#555;font-size:14px">Sea bream, sea bass or calamari — grilled to order.</p></div>
+      </div>
+    </div>
+
+    <form id="reserve" aria-labelledby="reserve-title">
+      <h3 id="reserve-title" style="margin:0 0 8px">Reserve a table</h3>
+      <p style="margin:0 0 12px;font-size:13px;color:#666">Fill the form — we confirm by phone.</p>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required aria-required="true" />
+      <label for="phone">Phone number</label>
+      <input id="phone" name="phone" type="tel" placeholder="+90 533 123 45 67" autocomplete="tel" required aria-required="true" />
+      <label for="guests">Guests</label>
+      <select id="guests" name="guests"><option>2 people</option><option>4 people</option><option>6+ people</option></select>
+      <label for="date">Date</label>
+      <input id="date" name="date" type="date" required />
+      <button class="btn" type="submit" style="margin-top:16px;width:100%">Request reservation</button>
+      <p style="font-size:12px;color:#888;margin-top:8px">Demo page v2 — after fixes. <a href="../v1/index.html">Compare with v1</a></p>
+    </form>
+  </section>
+
+  <footer>
+    <div>Mesa Mare · Kyrenia Harbour · Northern Cyprus (KKTC)</div>
+    <div style="margin-top:6px;font-size:12px">© 2026 Mesa Mare. All links verified.</div>
+  </footer>
+</body>
+</html>
