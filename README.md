@@ -1,209 +1,63 @@
-# livepage-audit
+# LivePage Audit
 
-**Inspect any page on mobile & desktop — performance, accessibility, basic SEO and visual findings tied to screenshots, with before/after comparison.**
+[Türkçe](#türkçe) · [English](#english)
 
-For web developers and digital agencies. Reports are actionable for engineers and readable for clients. No database, no accounts, no hosted scanning — static dashboard + local CLI.
+![LivePage Audit dashboard / LivePage Audit paneli](./public/screenshot.png)
 
-![Dashboard screenshot](./public/screenshot.png)
+## Türkçe
 
-> **Lighthouse scores are laboratory measurements** (simulated throttling, not field data). Use them for relative comparison; demo scores below were produced by real audits.
+LivePage Audit, web sayfalarını mobil ve masaüstünde performans, erişilebilirlik, temel SEO, görsel taşma ve kırık iç bağlantılar açısından denetler. Yerel CLI, ekran görüntüleriyle birlikte bir JSON raporu üretir. Statik panelde bulguları filtreleyebilir, görsel taşmaları ekran görüntüsü üzerinde inceleyebilir ve iki raporu karşılaştırarak yeni, giderilen ve devam eden sorunları görebilirsiniz.
 
----
+- **Denetim** — Chromium ve Playwright ile mobil (390×844) ve masaüstü (1280×800) tarama, Lighthouse ile laboratuvar puanları ve axe-core ile otomatik erişilebilirlik kontrolleri. İç bağlantı kontrolü aynı kaynaktaki en fazla 15 bağlantıyı kapsar.
+- **Demo** — Panelde KKTC’deki kurgusal Mesa Mare restoranının [önce](./public/samples/report-v1.json) ve [sonra](./public/samples/report-v2.json) raporlarını açın. Örnekler, mobilde taşan rezervasyon düğmesi ve etiketsiz form alanı gibi sorunların giderilmesini gösterir.
+- **Raporlar** — JSON dosyaları tarayıcıda yerel olarak açılır. Panel için hesap, veritabanı veya sunucu tarafında tarama hizmeti gerekmez.
 
-## What it checks
+Lighthouse puanları simülasyon altında ölçülür. Gerçek kullanıcı performansını değerlendirmek için saha verilerini kullanın.
 
-| Category | Checks |
-|---|---|
-| **Performance (lab)** | Lighthouse Performance / Best Practices + unoptimized hero image heuristic |
-| **Accessibility** | axe-core violations (WCAG 2.1 AA + best-practice) + custom unlabeled form field check |
-| **SEO** | Missing/short title, meta description, H1, viewport, html lang, images without alt, unoptimized LCP hero |
-| **Visual** | Mobile horizontal overflow (fixed-width CTA, containers exceeding viewport) with screenshot markers |
-| **Links** | Broken same-origin internal links (HEAD/GET, max 15 links, same origin only) |
+## English
 
-Every finding includes:
+LivePage Audit checks web pages on mobile and desktop for performance, accessibility, basic SEO, visual overflow, and broken internal links. The local CLI generates a JSON report with screenshots. In the static dashboard, you can filter findings, inspect visual overflow on screenshots, and compare two reports to see new, fixed, and ongoing issues.
 
-```
-ruleId, title, description, category, severity (critical/high/medium/low/info),
-device (mobile/desktop), viewport, selector, boundingBox {x,y,w,h} when visual,
-recommendation, helpUrl, urlPath, evidence
-```
+- **Audit** — Chromium and Playwright scan mobile (390×844) and desktop (1280×800) viewports. Lighthouse provides lab scores and axe-core runs automated accessibility checks. The link checker covers up to 15 same-origin links.
+- **Demo** — Open the [before](./public/samples/report-v1.json) and [after](./public/samples/report-v2.json) reports for Mesa Mare, a fictional restaurant in Northern Cyprus. The samples show fixes for issues such as an overflowing mobile reservation button and an unlabeled form field.
+- **Reports** — JSON files open locally in the browser. The dashboard requires no account, database, or hosted scanner.
 
-Fixed mobile viewport **390×844** (iPhone 12) and desktop **1280×800**. Scan conditions (viewports, Lighthouse/axe versions, timeouts, timestamp) are stored in the report and flagged in comparison when they differ.
+Lighthouse scores are measured under simulated conditions. Use field data to evaluate real-user performance.
 
-- Per-check timeouts; if one checker fails its section is marked `missing` and other results are saved.
-- Screenshots are embedded as `data:image/png` URLs — reports are self-contained and portable.
-- Report schema version `1.0.0` (see `engine/schema.ts`). Invalid imports show a clear error state.
+## Hızlı başlangıç / Quick start
 
----
-
-## Demo — Northern Cyprus restaurant
-
-Fictional “Mesa Mare” in Kyrenia Harbour (KKTC) — two static pages under `demo/`:
-
-- **V1** — before: mobile-overflowing reservation button (`560px` fixed width), unlabeled phone input (placeholder-only), broken internal link `/non-existent-page-xyz`, unoptimized hero (no `width`/`height`, no `srcset`).
-- **V2** — after: responsive CTA (`max-width:100%`), labeled inputs with `<label>`, all links valid, optimized hero (`width`/`height`, `srcset`, `fetchpriority="high"`).
-
-Both are scanned under identical conditions.
-
-**One-click in the dashboard:**
-
-- `Open v1 report` / `Open v2 report`
-- `Compare v1 vs v2` — side-by-side screenshots, score deltas, new / fixed / ongoing findings
-- `Open demo page v1` / `v2` links
-
-Sample reports live at `public/samples/report-v1.json` (29 findings) and `report-v2.json` (14 findings) — generated by real audits, not fabricated.
-
----
-
-## Quick start
+Node.js 20+ gerekir. Tarama için Chromium kullanılır. / Requires Node.js 20+. Scanning uses Chromium.
 
 ```bash
 git clone https://github.com/DevLiveNC/livePageAudit.git
 cd livePageAudit
-npm install
+npm ci
+npm run dev
 ```
 
-### Dashboard (React + Vite + Tailwind)
+Paneli açın / Open the dashboard at <http://localhost:5173>.
 
 ```bash
-npm run dev        # http://localhost:5173
-npm run build      # → dist/ (static, works from any subpath)
-npm run preview    # serve dist locally
-```
-
-The dashboard is a static SPA. It can:
-
-- Open the bundled sample reports
-- Import any report JSON produced by the CLI (file input, no upload)
-- Switch device (mobile/desktop), filter by category/severity, click markers on screenshots
-- Compare two reports (import Before/After or use the demo button)
-
-Keyboard navigation, visible focus ring `#7ED957`, sufficient contrast, `prefers-reduced-motion` support.
-
-### CLI — scan a local or remote URL
-
-Requires Node 20+ and a Chromium binary. In this repo Playwright uses `@sparticuz/chromium` with fallback to the system Chrome; on a standard machine `npx playwright install chromium` is enough. In the sandbox we ship `libnspr4/libnss3` under `/tmp/al2023/lib` (see `engine/runner.ts`).
-
-```bash
-npm run scan -- https://example.com
 npm run scan -- https://example.com ./reports/example.json
-# or directly:
-npx tsx engine/cli.ts https://example.com ./public/samples/custom.json
 ```
 
-Options: `engine/cli.ts <url> [outFile]` — output is a versioned JSON report (see schema). Example:
+JSON raporunu panele aktarın. / Import the JSON report into the dashboard.
 
-```bash
-npm run scan -- http://localhost:4173/demo/v1/ ./public/samples/report-v1.json
-```
+| Komut / Command | Türkçe | English |
+| --- | --- | --- |
+| `npm run demo` | Demo sayfalarını tarar ve örnek raporları yeniden üretir. | Scans the demo pages and regenerates the sample reports. |
+| `npm run build` | Statik paneli `dist/` dizinine derler. | Builds the static dashboard into `dist/`. |
+| `npm run preview` | Derlenen paneli yerelde açar. | Serves the production build locally. |
+| `npm run lint`, `npm run typecheck`, `npm test` | Kod, tür ve test kontrollerini çalıştırır. | Runs linting, type checks, and tests. |
 
-Each scan does both viewports sequentially, takes screenshots, runs axe + overflow + SEO + link checks + Lighthouse (lab). Lighthouse is run via `chrome-launcher` on a separate debugging port; if it fails, `scans[].errors.lighthouse` is set and scores are `null` — other sections still save.
+## Proje yapısı / Project layout
 
-Same-origin link check is capped at `MAX_LINKS_TO_CHECK = 15`.
+| Dizin / Directory | Türkçe | English |
+| --- | --- | --- |
+| [`engine/`](./engine/) | CLI, denetim kuralları ve rapor şeması. | CLI, audit rules, and report schema. |
+| [`src/`](./src/) | React, Vite ve Tailwind ile hazırlanan panel. | Dashboard built with React, Vite, and Tailwind. |
+| [`demo/`](./demo/) | Önce ve sonra demo sayfaları. | Before and after demo pages. |
 
-### Generate demo reports
+## Lisans / License
 
-```bash
-npm run demo
-# → starts a tiny static server for demo/, scans v1 and v2,
-#   writes public/samples/report-v1.json and report-v2.json,
-#   copies demo pages to public/demo/ for static hosting
-```
-
-All demo scores/findings are real — re-run `npm run demo` after editing `demo/` to regenerate.
-
----
-
-## Project layout
-
-```
-engine/           # Node + TypeScript audit engine (Playwright, Lighthouse, axe-core)
-  schema.ts       # Versioned report schema (1.0.0)
-  constants.ts    # Viewports, timeouts, versions
-  runner.ts       # Orchestrates scans, timeouts, error states, screenshots
-  cli.ts          # CLI entry point
-  checks/         # overflow, a11y, seo, labels, links, lighthouse
-src/              # React dashboard (Vite + Tailwind)
-  App.tsx         # Report / Findings / Compare views, device switch, filters
-  lib/            # validate, compare, format
-  components/     # ScoreRing, Screenshot with markers
-demo/v1, demo/v2  # Fictional restaurant pages
-public/samples/   # Real audit outputs (checked in)
-tests/            # compare + validate tests
-```
-
-### Scripts
-
-| Script | What it does |
-|---|---|
-| `npm run dev` | Vite dev server |
-| `npm run build` | Production build to `dist/` |
-| `npm run preview` | Serve `dist/` |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | `tsc` for app + engine |
-| `npm test` | `tsx --test` (compare + invalid report) |
-| `npm run demo` | Scan demo pages → sample reports |
-
----
-
-## Static hosting — verified GitHub Pages steps
-
-The build uses `vite.config.ts` `base: "./"` so it works from any subpath (e.g. `https://<user>.github.io/livePageAudit/`). Verified locally:
-
-```bash
-npm run build
-# serve from repo root and from a subpath — both load:
-npx serve dist -l 4173
-# → http://localhost:4173/  (root)
-mkdir -p /tmp/subpath/livePageAudit && cp -r dist/* /tmp/subpath/livePageAudit/
-npx serve /tmp/subpath -l 4174
-# → http://localhost:4174/livePageAudit/  (subpath) — samples and demo pages load
-```
-
-**GitHub Pages publishing (verified flow):**
-
-1. `npm run demo` (if you changed demo pages) + `npm run build`
-2. Commit `public/samples/*.json` and the built `dist/` if using `gh-pages` branch, or push source and let Actions build.
-3. Repo → Settings → Pages → Source: **GitHub Actions** (or `gh-pages` branch `/root`)
-4. The workflow `.github/workflows/ci.yml` runs `lint`, `typecheck`, `test`, `build` on every push/PR.
-5. Deploy `dist/` (it already contains `samples/` and `demo/` via `public/`).
-
-Alternatively deploy `dist/` to Vercel/Netlify as a static site — no server needed.
-
----
-
-## Design
-
-- Off-white `#FDFCF8` background, coal `#1A1A1A` type, accent `#7ED957` for interactive/selected states (not used alone for severity — severity has readable labels + distinct swatches).
-- Views: **Report summary** (URL, date, device, lab scores, priority findings) → **Findings** (filters, list + screenshot+details; mobile collapses to single column with `<details>`) → **Compare** (before/after screenshots, deltas, new/fixed/ongoing).
-- Loading, empty (“no report loaded”), missing-check (Lighthouse error banner), and invalid-report states are designed and reachable via the import flows.
-
----
-
-## Testing & validation
-
-```bash
-npm test          # 9 tests — comparison matching, score deltas, conditions mismatch, invalid imports
-npm run typecheck
-npm run lint
-npm run build
-```
-
-Manually verified: desktop (1280px) list-left / screenshot-right, mobile (390px) single column, keyboard Tab + focus ring, filters, device toggle, screenshot markers highlight related element, comparison matching by `urlPath|ruleId|device|selector`.
-
----
-
-## License
-
-MIT — see [LICENSE](./LICENSE).
-
----
-
-## Notes & limitations
-
-- **Lighthouse is lab-only** — throttled Moto G4 emulation. Scores will differ from field data; the dashboard labels them as such.
-- Link checker is same-origin, capped, and uses `HEAD`→`GET` fallback; external links are ignored.
-- Axe coverage is `wcag2a`, `wcag2aa`, `wcag21aa`, `best-practice`; some manual checks still require human review.
-- Screenshots are viewport-sized (not full-page) to keep reports small and coordinates stable.
-
-Issues welcome — please include the report JSON (redact screenshots if needed).
+[MIT](./LICENSE)

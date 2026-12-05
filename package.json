@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "LivePage Audit — inspect a web page on mobile and desktop: performance, accessibility, basic SEO and visual findings, with before/after comparison.",
+  "description": "TR: Mobil ve masaüstü web denetimi ve önce/sonra karşılaştırması. EN: Mobile and desktop web audits with before-and-after comparisons.",
   "license": "MIT",
   "bin": {
     "livepage-audit": "./engine/dist/cli.js"
