@@ -133,13 +133,13 @@ export default function App() {
             <div className="w-8 h-8 rounded-lg bg-[#1a1a1a] text-white grid place-items-center font-black text-[14px]">LP</div>
             <div>
               <div className="font-extrabold tracking-tight leading-none">livepage-audit</div>
-              <div className="text-[11px] text-[#6b7280] tracking-wide uppercase">Mobile + Desktop · Performance · A11y · SEO · Visual</div>
+              <div className="text-[11px] text-[#6b7280] tracking-wide uppercase">Mobil ve masaüstü web denetimi</div>
             </div>
           </div>
-          <nav className="flex items-center gap-1" aria-label="Primary">
-            <button onClick={() => setView("report")} className={`px-3 py-2 rounded-full text-sm font-semibold border ${view === "report" ? "bg-[#7ED957] border-[#7ED957] text-[#0f1a0a]" : "bg-white border-black/10 hover:border-black/20"}`}>Report</button>
-            <button onClick={() => setView("findings")} className={`px-3 py-2 rounded-full text-sm font-semibold border ${view === "findings" ? "bg-[#7ED957] border-[#7ED957] text-[#0f1a0a]" : "bg-white border-black/10 hover:border-black/20"}`}>Findings</button>
-            <button onClick={() => setView("compare")} className={`px-3 py-2 rounded-full text-sm font-semibold border ${view === "compare" ? "bg-[#7ED957] border-[#7ED957] text-[#0f1a0a]" : "bg-white border-black/10 hover:border-black/20"}`}>Compare</button>
+          <nav className="flex items-center gap-1" aria-label="Ana gezinme">
+            <button onClick={() => setView("report")} className={`px-3 py-2 rounded-full text-sm font-semibold border ${view === "report" ? "bg-[#7ED957] border-[#7ED957] text-[#0f1a0a]" : "bg-white border-black/10 hover:border-black/20"}`}>Rapor</button>
+            <button onClick={() => setView("findings")} className={`px-3 py-2 rounded-full text-sm font-semibold border ${view === "findings" ? "bg-[#7ED957] border-[#7ED957] text-[#0f1a0a]" : "bg-white border-black/10 hover:border-black/20"}`}>Bulgular</button>
+            <button onClick={() => setView("compare")} className={`px-3 py-2 rounded-full text-sm font-semibold border ${view === "compare" ? "bg-[#7ED957] border-[#7ED957] text-[#0f1a0a]" : "bg-white border-black/10 hover:border-black/20"}`}>Karşılaştır</button>
           </nav>
         </div>
       </header>
@@ -148,41 +148,42 @@ export default function App() {
       <div className="max-w-[1200px] mx-auto px-4 mt-4">
         <div className="rounded-2xl border border-[#7ED957]/30 bg-white p-4 flex flex-col md:flex-row gap-3 items-start md:items-center justify-between">
           <div>
-            <div className="text-sm font-bold">Try the demo — no install</div>
-            <div className="text-sm text-[#555]">Fictional KKTC restaurant “Mesa Mare” · v1 has 4 intentional flaws · v2 fixes them. Scanned under identical conditions.</div>
-            <div className="mt-1 text-[12px] text-[#6b7280]">Lighthouse scores are <span className="font-semibold">laboratory measurements</span> (simulated throttling) — not field data.</div>
+            <div className="text-sm font-bold">Demoyu kurulum yapmadan deneyin</div>
+            <div className="text-sm text-[#555]">KKTC’deki kurgusal Mesa Mare restoranı aynı koşullarda iki kez tarandı. İlk sürümdeki dört sorun ikinci sürümde giderildi.</div>
+            <div className="mt-1 text-[12px] text-[#6b7280]">Lighthouse puanları, simülasyon altında yapılan <span className="font-semibold">laboratuvar ölçümleridir</span>.</div>
+            <div lang="en" className="mt-1 text-xs text-[#555]">Audit web pages and compare before-and-after reports.</div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button onClick={() => loadSample("v1")} className="px-4 py-2 rounded-full bg-[#1a1a1a] text-white text-sm font-semibold hover:bg-black">Open v1 report</button>
-            <button onClick={() => loadSample("v2")} className="px-4 py-2 rounded-full bg-white border border-black/15 text-sm font-semibold hover:border-black/30">Open v2 report</button>
-            <button onClick={loadBothForCompare} className="px-4 py-2 rounded-full bg-[#7ED957] text-[#0f1a0a] text-sm font-bold hover:brightness-95">Compare v1 vs v2</button>
+            <button onClick={() => loadSample("v1")} className="px-4 py-2 rounded-full bg-[#1a1a1a] text-white text-sm font-semibold hover:bg-black">İlk raporu aç</button>
+            <button onClick={() => loadSample("v2")} className="px-4 py-2 rounded-full bg-white border border-black/15 text-sm font-semibold hover:border-black/30">İkinci raporu aç</button>
+            <button onClick={loadBothForCompare} className="px-4 py-2 rounded-full bg-[#7ED957] text-[#0f1a0a] text-sm font-bold hover:brightness-95">Demo raporlarını karşılaştır</button>
           </div>
         </div>
         <div className="mt-3 flex flex-wrap gap-2 text-sm">
-          <a href="./demo/v1/index.html" target="_blank" rel="noreferrer" className="underline decoration-[#7ED957] decoration-2 underline-offset-4">Open demo page v1</a>
+          <a href="./demo/v1/index.html" target="_blank" rel="noreferrer" className="underline decoration-[#7ED957] decoration-2 underline-offset-4">İlk demo sayfası</a>
           <span className="text-[#ccc]">·</span>
-          <a href="./demo/v2/index.html" target="_blank" rel="noreferrer" className="underline decoration-[#7ED957] decoration-2 underline-offset-4">Open demo page v2</a>
+          <a href="./demo/v2/index.html" target="_blank" rel="noreferrer" className="underline decoration-[#7ED957] decoration-2 underline-offset-4">İkinci demo sayfası</a>
           <span className="text-[#ccc]">·</span>
-          <span className="text-[#6b7280] text-xs self-center">Static dashboard — import your own report JSON below</span>
+          <span className="text-[#6b7280] text-xs self-center">Kendi JSON raporunuzu aşağıdan açabilirsiniz.</span>
         </div>
       </div>
 
       {/* Import / status */}
       <div className="max-w-[1200px] mx-auto px-4 mt-4 grid md:grid-cols-3 gap-3">
         <label className="flex flex-col gap-1 bg-white border border-black/10 rounded-xl p-3">
-          <span className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">Import report (view)</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">Raporu aç</span>
           <input type="file" accept=".json,application/json" onChange={(e) => handleImport(e, "active")} className="text-sm" />
-          <span className="text-xs text-[#6b7280]">Opens in Report / Findings tabs</span>
+          <span className="text-xs text-[#6b7280]">Rapor ve Bulgular sekmelerinde açılır.</span>
         </label>
         <label className="flex flex-col gap-1 bg-white border border-black/10 rounded-xl p-3">
-          <span className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">Compare — Before (A)</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">Karşılaştırma · Önce (A)</span>
           <input type="file" accept=".json" onChange={(e) => handleImport(e, "a")} className="text-sm" />
-          <span className="text-xs text-[#6b7280] truncate">{reportA ? new URL(reportA.finalUrl).pathname + " — " + new Date(reportA.meta.generatedAt).toLocaleString() : "No file"}</span>
+          <span className="text-xs text-[#6b7280] truncate">{reportA ? new URL(reportA.finalUrl).pathname + " — " + new Date(reportA.meta.generatedAt).toLocaleString() : "Dosya seçilmedi"}</span>
         </label>
         <label className="flex flex-col gap-1 bg-white border border-black/10 rounded-xl p-3">
-          <span className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">Compare — After (B)</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-[#6b7280]">Karşılaştırma · Sonra (B)</span>
           <input type="file" accept=".json" onChange={(e) => handleImport(e, "b")} className="text-sm" />
-          <span className="text-xs text-[#6b7280] truncate">{reportB ? new URL(reportB.finalUrl).pathname + " — " + new Date(reportB.meta.generatedAt).toLocaleString() : "No file"}</span>
+          <span className="text-xs text-[#6b7280] truncate">{reportB ? new URL(reportB.finalUrl).pathname + " — " + new Date(reportB.meta.generatedAt).toLocaleString() : "Dosya seçilmedi"}</span>
         </label>
       </div>
 
@@ -201,13 +202,13 @@ export default function App() {
       {!activeReport && !error && !loadingSample && (
         <div className="max-w-[1200px] mx-auto px-4 mt-6">
           <div className="bg-white border border-black/10 rounded-2xl p-8 text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7ED957]/20 text-[#0f1a0a] text-xs font-bold">No report loaded</div>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight">Start with a sample or import your own</h2>
-            <p className="mt-2 text-sm text-[#6b7280] max-w-[60ch] mx-auto">Click <b>Open v1 report</b> above, or run <code className="bg-[#f3f3f0] px-1 py-0.5 rounded">npm run demo</code> locally to generate two real reports from the demo pages. You can also drag a <code>.json</code> report produced by <code>npm run scan -- &lt;url&gt;</code>.</p>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7ED957]/20 text-[#0f1a0a] text-xs font-bold">Rapor yüklenmedi</div>
+            <h2 className="mt-3 text-2xl font-extrabold tracking-tight">Bir örnek rapor açın veya kendi raporunuzu seçin</h2>
+            <p className="mt-2 text-sm text-[#6b7280] max-w-[60ch] mx-auto">Örnek bulguları incelemek için <b>İlk raporu aç</b> düğmesini kullanın. Kendi sayfanızı denetlemek için <code>npm run scan -- &lt;url&gt;</code> komutunu çalıştırın ve üretilen JSON dosyasını açın.</p>
             <div className="mt-6 grid md:grid-cols-3 gap-3 text-left">
-              <div className="border border-black/10 rounded-xl p-4"><div className="font-bold">What&apos;s checked</div><ul className="text-sm text-[#555] list-disc ml-4 mt-2"><li>Mobile horizontal overflow</li><li>Accessibility (axe-core)</li><li>Basic SEO gaps</li><li>Broken same-origin links (≤15)</li><li>Performance (Lighthouse — lab)</li></ul></div>
-              <div className="border border-black/10 rounded-xl p-4"><div className="font-bold">How comparison works</div><p className="text-sm text-[#555] mt-2">Matches findings by URL path + rule + device + element. Shows new, fixed, ongoing. Flags different scan conditions.</p></div>
-              <div className="border border-black/10 rounded-xl p-4"><div className="font-bold">Privacy</div><p className="text-sm text-[#555] mt-2">No database, no accounts, no public scanning service. All reports stay in your browser unless you export them.</p></div>
+              <div className="border border-black/10 rounded-xl p-4"><div className="font-bold">Denetim kapsamı</div><ul className="text-sm text-[#555] list-disc ml-4 mt-2"><li>Mobilde yatay taşma</li><li>Erişilebilirlik (axe-core)</li><li>Temel SEO eksikleri</li><li>Kırık iç bağlantılar (en fazla 15)</li><li>Performans (Lighthouse laboratuvar puanı)</li></ul></div>
+              <div className="border border-black/10 rounded-xl p-4"><div className="font-bold">Rapor karşılaştırması</div><p className="text-sm text-[#555] mt-2">Bulgular URL yolu, kural, cihaz ve sayfa öğesine göre eşleştirilir. Yeni, giderilen ve devam eden sorunlar ile tarama koşullarındaki farklar gösterilir.</p></div>
+              <div className="border border-black/10 rounded-xl p-4"><div className="font-bold">Gizlilik</div><p className="text-sm text-[#555] mt-2">Panel hesap gerektirmez. İçe aktarılan raporlar tarayıcınızda işlenir.</p></div>
             </div>
           </div>
         </div>
@@ -373,7 +374,7 @@ export default function App() {
               <div className="mt-6">
                 {!comparison || !reportA || !reportB ? (
                   <div className="border border-dashed border-[#ddd] rounded-xl p-6 text-sm text-[#6b7280]">
-                    Load two reports to compare. Use <b>Compare v1 vs v2</b> above or import files into Before/After.
+                    İki rapor seçin veya <b>Demo raporlarını karşılaştır</b> düğmesini kullanın.
                     <div className="mt-3 flex gap-2">
                       <button onClick={loadBothForCompare} className="px-4 py-2 rounded-full bg-[#7ED957] text-[#0f1a0a] text-sm font-bold">Load v1 vs v2</button>
                     </div>

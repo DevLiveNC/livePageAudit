@@ -4,6 +4,8 @@
 
 ![LivePage Audit dashboard / LivePage Audit paneli](./public/screenshot.png)
 
+[Canlı demo / Live demo](https://live-page-audit.vercel.app/)
+
 ## Türkçe
 
 LivePage Audit, web sayfalarını mobil ve masaüstünde performans, erişilebilirlik, temel SEO, görsel taşma ve kırık iç bağlantılar açısından denetler. Yerel CLI, ekran görüntüleriyle birlikte bir JSON raporu üretir. Statik panelde bulguları filtreleyebilir, görsel taşmaları ekran görüntüsü üzerinde inceleyebilir ve iki raporu karşılaştırarak yeni, giderilen ve devam eden sorunları görebilirsiniz.
@@ -16,13 +18,7 @@ Lighthouse puanları simülasyon altında ölçülür. Gerçek kullanıcı perfo
 
 ## English
 
-LivePage Audit checks web pages on mobile and desktop for performance, accessibility, basic SEO, visual overflow, and broken internal links. The local CLI generates a JSON report with screenshots. In the static dashboard, you can filter findings, inspect visual overflow on screenshots, and compare two reports to see new, fixed, and ongoing issues.
-
-- **Audit** — Chromium and Playwright scan mobile (390×844) and desktop (1280×800) viewports. Lighthouse provides lab scores and axe-core runs automated accessibility checks. The link checker covers up to 15 same-origin links.
-- **Demo** — Open the [before](./public/samples/report-v1.json) and [after](./public/samples/report-v2.json) reports for Mesa Mare, a fictional restaurant in Northern Cyprus. The samples show fixes for issues such as an overflowing mobile reservation button and an unlabeled form field.
-- **Reports** — JSON files open locally in the browser. The dashboard requires no account, database, or hosted scanner.
-
-Lighthouse scores are measured under simulated conditions. Use field data to evaluate real-user performance.
+Audit mobile and desktop pages for performance, accessibility, basic SEO, visual overflow, and broken internal links. Generate a JSON report locally, then open the dashboard to review screenshots and compare before-and-after findings. Lighthouse scores are lab measurements.
 
 ## Hızlı başlangıç / Quick start
 
